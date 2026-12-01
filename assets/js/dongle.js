@@ -14,7 +14,7 @@
 
   var FRAME_COUNT = 9;
   var FRAME_W = 127, FRAME_H = 183;
-  var SHOW_W = 76, SHOW_H = 110;
+  var SHOW_W = 112, SHOW_H = 161;
   var BLUE_HUE = 217;          /* hue of the original shirt (#3b82f6) */
   var FALLBACK_RGB = '99, 102, 241';
   var STORAGE_KEY = 'dongle-hidden';
@@ -56,17 +56,30 @@
     'padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;' +
     '-webkit-tap-highlight-color:transparent;transform-origin:50% 100%;}' +
     '#dongle canvas{width:100%;height:100%;display:block;pointer-events:none;' +
-    'filter:drop-shadow(0 3px 5px rgba(0,0,0,.25));}' +
+    'position:relative;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) ' +
+    'drop-shadow(0 6px 10px rgba(var(--adr-rgb,' + FALLBACK_RGB + '),.55)) drop-shadow(0 3px 4px rgba(0,0,0,.3));}' +
     '#dongle:focus-visible{outline:2px solid rgba(var(--adr-rgb,' + FALLBACK_RGB + '),.8);outline-offset:4px;border-radius:8px;}' +
     '#dongle-close{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;' +
     'border:0;background:rgba(0,0,0,.55);color:#fff;font:14px/20px sans-serif;padding:0;cursor:pointer;' +
     'opacity:0;transition:opacity .2s;}' +
     '#dongle-wrap:hover #dongle-close,#dongle-close:focus-visible{opacity:1;}' +
-    '#dongle-wrap{position:fixed;right:16px;bottom:10px;width:' + SHOW_W + 'px;height:' + SHOW_H + 'px;z-index:40;}' +
-    '#dongle-cloud{position:absolute;right:calc(100% + 10px);top:2px;width:max-content;max-width:230px;' +
-    'box-sizing:border-box;padding:10px 14px;border-radius:18px;font:14px/1.4 system-ui,sans-serif;' +
+    '#dongle-wrap{position:fixed;right:24px;bottom:16px;width:' + SHOW_W + 'px;height:' + SHOW_H + 'px;z-index:40;' +
+    'animation:dongle-pop .8s cubic-bezier(.2,1.5,.4,1) .3s both;}' +
+    '#dongle-aura{position:absolute;left:50%;bottom:-14%;width:170%;aspect-ratio:1;transform:translateX(-50%);' +
+    'border-radius:50%;pointer-events:none;animation:dongle-pulse 3.6s ease-in-out infinite;' +
+    'background:radial-gradient(circle,rgba(var(--adr-rgb,' + FALLBACK_RGB + '),.42),rgba(var(--adr-rgb,' + FALLBACK_RGB + '),0) 66%);}' +
+    '#dongle-shadow{position:absolute;left:50%;bottom:-5px;width:72%;height:10px;transform:translateX(-50%);' +
+    'border-radius:50%;background:rgba(0,0,0,.32);filter:blur(3px);pointer-events:none;}' +
+    '.dongle-spark{position:absolute;left:50%;top:40%;font-size:16px;line-height:1;pointer-events:none;' +
+    'color:rgb(var(--adr-rgb,' + FALLBACK_RGB + '));text-shadow:0 0 6px #fff;animation:dongle-spark .9s ease-out forwards;}' +
+    '@keyframes dongle-pop{0%{opacity:0;transform:translateY(60px) scale(.4)}100%{opacity:1;transform:none}}' +
+    '@keyframes dongle-pulse{0%,100%{opacity:.75;transform:translateX(-50%) scale(.94)}50%{opacity:1;transform:translateX(-50%) scale(1.06)}}' +
+    '@keyframes dongle-spark{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}' +
+    '100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.3) rotate(120deg)}}' +
+    '#dongle-cloud{position:absolute;right:calc(100% + 12px);top:4px;width:max-content;max-width:270px;' +
+    'box-sizing:border-box;padding:12px 16px;border-radius:20px;font:600 15px/1.45 system-ui,sans-serif;' +
     'background:#fff;color:#1f2430;border:2px solid rgba(var(--adr-rgb,' + FALLBACK_RGB + '),.85);' +
-    'box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;transform:translateX(8px) scale(.96);' +
+    'box-shadow:0 8px 26px rgba(var(--adr-rgb,' + FALLBACK_RGB + '),.4),0 2px 6px rgba(0,0,0,.15);opacity:0;transform:translateX(8px) scale(.96);' +
     'transform-origin:100% 20%;transition:opacity .25s,transform .25s;pointer-events:none;}' +
     '#dongle-cloud.show{opacity:1;transform:none;}' +
     '#dongle-cloud:before,#dongle-cloud:after{content:"";position:absolute;border-radius:50%;background:#fff;' +
@@ -78,7 +91,7 @@
     '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #dongle-cloud,' +
     ':root:not([data-theme="light"]) #dongle-cloud:before,:root:not([data-theme="light"]) #dongle-cloud:after' +
     '{background:#232834;color:#e8eaf0;}}' +
-    '@media (prefers-reduced-motion:reduce){#dongle-cloud{transition:none}}' +
+    '@media (prefers-reduced-motion:reduce){#dongle-cloud{transition:none}#dongle-wrap,#dongle-aura{animation:none}.dongle-spark{display:none}}' +
     '@media (max-width:600px),print{#dongle-wrap{display:none}}';
   document.head.appendChild(style);
 
@@ -171,7 +184,22 @@
   var state = 'idle', stateT = 0, clock = 0, last = 0;
   var lastActive = 0, nextAuto = 12 + Math.random() * 12;
 
+  function burst() {
+    if (reduceMotion || !wrap) { return; }
+    for (var i = 0; i < 10; i++) {
+      var sp = document.createElement('span');
+      var ang = (i / 10) * Math.PI * 2 + Math.random() * 0.5, dist = 50 + Math.random() * 40;
+      sp.className = 'dongle-spark';
+      sp.textContent = i % 2 ? '✦' : '✧';
+      sp.style.setProperty('--dx', Math.round(Math.cos(ang) * dist) + 'px');
+      sp.style.setProperty('--dy', Math.round(Math.sin(ang) * dist - 20) + 'px');
+      sp.addEventListener('animationend', function () { this.remove(); });
+      wrap.appendChild(sp);
+    }
+  }
+
   function setState(name, user) {
+    if (name === 'dance' || name === 'wave' || name === 'laugh' || name === 'spin') { burst(); }
     state = name; stateT = 0;
     if (user) { lastActive = clock; }
   }
@@ -229,7 +257,7 @@
       }
       var breathe = state === 'sleep' ? 0.02 : 0.012;
       var sway = state === 'idle' ? Math.sin(clock * 1.6) * 1.5 : 0;
-      var bob = (state === 'dance' || state === 'laugh') ? Math.abs(Math.sin(stateT * 8)) * 4 : 0;
+      var bob = (state === 'dance' || state === 'laugh') ? Math.abs(Math.sin(stateT * 8)) * 9 : 0;
       btn.style.transform = 'translateY(' + (-bob).toFixed(1) + 'px) rotate(' + sway.toFixed(2) + 'deg) ' +
         'scale(1,' + (1 + breathe * Math.sin(clock * 2)).toFixed(4) + ')';
     }
@@ -265,6 +293,13 @@
     cloud.id = 'dongle-cloud';
     cloud.setAttribute('aria-hidden', 'true');  /* decorative: repeats the page's own intro */
 
+    var aura = document.createElement('div');
+    aura.id = 'dongle-aura';
+    var shadow = document.createElement('div');
+    shadow.id = 'dongle-shadow';
+
+    wrap.appendChild(aura);
+    wrap.appendChild(shadow);
     wrap.appendChild(cloud);
     wrap.appendChild(btn);
     wrap.appendChild(close);
