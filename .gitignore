@@ -33,3 +33,6 @@ Thesis.*
 .texpadtmp
 .texpadtmp/*
 .texpadtmp/**/*
+
+# Resolved fresh on every build (the Pages workflow deletes it); keeping it only pins stale gem versions
+Gemfile.lock
