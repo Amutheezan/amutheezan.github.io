@@ -25,6 +25,15 @@ Reads a research paper aloud, sentence by sentence, with a live transcript besid
 
 <div style="clear:both"></div>
 
+## LaTeX Renderer
+
+<a href="/latex-renderer-web/"><img src="/latex-renderer-web/icon-180.png" alt="" width="72" height="72" style="border-radius:16px;float:left;margin:0 1rem .5rem 0"></a>
+Type LaTeX and see it rendered as you type: inline and display math, aligned equations, matrices, equation numbers and whole documents with sections, lists and theorems. Click an equation to copy its LaTeX, MathML, SVG or image. Your text stays in the browser. Works offline once opened.
+
+[Open LaTeX Renderer](/latex-renderer-web/){: .btn .btn--primary}
+
+<div style="clear:both"></div>
+
 ## Put an app on the iPhone
 
 1. Open the app's page in **Safari**.
