@@ -20,6 +20,10 @@ main:
     url: /projects/
     icon: "fas fa-code"
 
+  - title: "Apps"
+    url: /apps/
+    icon: "fas fa-mobile-alt"
+
   - title: "Blog"
     url: /blog/
     icon: "fas fa-pen"
