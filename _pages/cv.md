@@ -12,7 +12,7 @@ classes: wide cv-page
   <div class="cv-about">
     <img class="cv-about__photo" src="/images/DP.png" alt="Amutheezan Sivagnanam">
     <div class="cv-about__text">
-      <p>Hi, I'm Amutheezan Sivagnanam. I'm currently a Data Engineer at <a href="https://www.shell.com/" target="_blank" rel="noopener">Shell</a>. Previously, I was a Postdoctoral Fellow at the <a href="https://rakesh-verma-uh.owlstown.net/" target="_blank" rel="noopener">Reasoning and Data Analytics for Security (ReDAS) Lab</a> at the University of Houston, where my work focused on software vulnerability dataset quality, automated vulnerability repair, and figure-of-speech-aware deception detection.</p>
+      <p>Hi, I'm Amutheezan Sivagnanam. I'm currently an AI Researcher in the Deep Learning and AI team at <a href="https://www.shell.com/" target="_blank" rel="noopener">Shell</a>. Previously, I was a Postdoctoral Fellow at the <a href="https://rakesh-verma-uh.owlstown.net/" target="_blank" rel="noopener">Reasoning and Data Analytics for Security (ReDAS) Lab</a> at the University of Houston, where my work focused on software vulnerability dataset quality, automated vulnerability repair, and figure-of-speech-aware deception detection.</p>
       <p>I earned my Ph.D. in Informatics at Penn State, where I built AI tools that help buses run on time, vehicles find the best routes, and ambulances reach people faster — combining deep reinforcement learning with classic optimization and real-world data so that systems can make smart decisions in seconds while keeping costs down.</p>
       <p>Along the way, I've published first-author papers at ICML, AAAI, and IJCAI, released open-source code for others to build on, and collaborated with industry partners to turn research ideas into working prototypes.</p>
     </div>
@@ -153,7 +153,7 @@ classes: wide cv-page
     <div class="cv-entry__left">
       <span class="cv-entry__logo" style="--logo: url(/images/logos/shell.svg)" role="img" aria-label="Shell logo"></span>
       <p class="cv-entry__org">Shell</p>
-      <p class="cv-entry__role">Data Engineer</p>
+      <p class="cv-entry__role">AI Researcher, Deep Learning and AI team</p>
       <p class="cv-entry__date">Oct 2026 – Present</p>
       <a class="cv-entry__link" href="https://www.shell.com/">https://www.shell.com/</a>
     </div>

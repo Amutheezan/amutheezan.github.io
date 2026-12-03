@@ -33,7 +33,7 @@
   /* Speech cloud: messages alternate on a timer (and on click). Keep in step with
    * _data/hero_headings.yml. The first one is the greeting and makes Dongle wave. */
   var MESSAGES = [
-    'Hi, I’m Amutheezan Sivagnanam, a Data Engineer at Shell.',
+    'Hi, I’m Amutheezan Sivagnanam, an AI Researcher in the Deep Learning and AI team at Shell.',
     'My postdoc work focused on software vulnerability dataset quality, automated repair, and deception detection.',
     'My work focused on how robust label-error detection is to near-duplicate and tampered samples.',
     'My work focused on multi-agent methods for automated repair of software vulnerabilities.',

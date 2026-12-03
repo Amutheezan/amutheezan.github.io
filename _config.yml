@@ -10,7 +10,7 @@ locale                   : "en-US"
 title                    : "Home"
 title_separator          : "-"
 name                     : &name "Amutheezan Sivagnanam"
-description              : &description "Data Engineer at Shell | Former Postdoctoral Fellow, University of Houston | Software Vulnerability Dataset Quality & Repair | Deception Detection"
+description              : &description "AI Researcher, Deep Learning and AI team at Shell | Former Postdoctoral Fellow, University of Houston | Software Vulnerability Dataset Quality & Repair | Deception Detection"
 url                      : https://amutheezan.com # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "academicpages/academicpages.github.io"
@@ -82,7 +82,7 @@ analytics:
 author:
   name             : "Amutheezan Sivagnanam"
   avatar           : "DP.png"
-  bio              : "Data Engineer, Shell"
+  bio              : "AI Researcher, Deep Learning and AI team, Shell"
   location         :
   employer         :
   pubmed           :  
