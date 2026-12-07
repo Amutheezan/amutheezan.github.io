@@ -26,6 +26,16 @@ classes: wide cv-page
 
   <div class="cv-entry">
     <div class="cv-entry__left">
+      <span class="cv-entry__logo" style="--logo: url(/images/logos/shell.svg)" role="img" aria-label="Shell logo"></span>
+      <p class="cv-entry__org">Shell</p>
+      <p class="cv-entry__role">AI Researcher, Deep Learning and AI team</p>
+      <p class="cv-entry__date">Oct 2026 – Present</p>
+      <a class="cv-entry__link" href="https://www.shell.com/">https://www.shell.com/</a>
+    </div>
+  </div>
+
+  <div class="cv-entry">
+    <div class="cv-entry__left">
       <span class="cv-entry__logo" style="--logo: url(/images/logos/uh.svg)" role="img" aria-label="University of Houston logo"></span>
       <p class="cv-entry__org">University of Houston</p>
       <p class="cv-entry__role">Postdoctoral Fellow</p>
@@ -148,16 +158,6 @@ classes: wide cv-page
 <div class="cv-section-wrap">
 <div class="cv-section">
   <h2 class="cv-section__title"><i class="fas fa-laptop-code" aria-hidden="true"></i> Engineering Experience</h2>
-
-  <div class="cv-entry">
-    <div class="cv-entry__left">
-      <span class="cv-entry__logo" style="--logo: url(/images/logos/shell.svg)" role="img" aria-label="Shell logo"></span>
-      <p class="cv-entry__org">Shell</p>
-      <p class="cv-entry__role">AI Researcher, Deep Learning and AI team</p>
-      <p class="cv-entry__date">Oct 2026 – Present</p>
-      <a class="cv-entry__link" href="https://www.shell.com/">https://www.shell.com/</a>
-    </div>
-  </div>
 
   <div class="cv-entry">
     <div class="cv-entry__left">
