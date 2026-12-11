@@ -9,28 +9,28 @@ Small apps that run in the browser and can sit on an iPhone home screen like any
 
 ## Math Puzzle
 
-<a href="/math-puzzle/"><img src="/math-puzzle/icon-180.png" alt="" width="72" height="72" style="border-radius:16px;float:left;margin:0 1rem .5rem 0"></a>
+<a href="https://adzsys.github.io/math-puzzle/"><img src="https://adzsys.github.io/math-puzzle/icon-180.png" alt="" width="72" height="72" style="border-radius:16px;float:left;margin:0 1rem .5rem 0"></a>
 Ten new maths word puzzles every day (1 easy, 3 medium, 6 hard), timed, with four answers or "None of these". Practice modes, ranks, ratings and monthly and holiday challenges. Works offline.
 
-[Open Math Puzzle](/math-puzzle/){: .btn .btn--primary}
+[Open Math Puzzle](https://adzsys.github.io/math-puzzle/){: .btn .btn--primary}
 
 <div style="clear:both"></div>
 
 ## PDF Reader
 
-<a href="/pdf-reader-web/"><img src="/pdf-reader-web/icon-180.png" alt="" width="72" height="72" style="border-radius:16px;float:left;margin:0 1rem .5rem 0"></a>
+<a href="https://adzsys.github.io/pdf-reader-web/"><img src="https://adzsys.github.io/pdf-reader-web/icon-180.png" alt="" width="72" height="72" style="border-radius:16px;float:left;margin:0 1rem .5rem 0"></a>
 Reads a research paper aloud, sentence by sentence, with a live transcript beside it. It skips citations, headers and the reference list, reads two-column pages column by column, and turns figures and tables into cards. Your PDF stays on the phone. Works offline once opened.
 
-[Open PDF Reader](/pdf-reader-web/){: .btn .btn--primary}
+[Open PDF Reader](https://adzsys.github.io/pdf-reader-web/){: .btn .btn--primary}
 
 <div style="clear:both"></div>
 
 ## LaTeX Renderer
 
-<a href="/latex-renderer-web/"><img src="/latex-renderer-web/icon-180.png" alt="" width="72" height="72" style="border-radius:16px;float:left;margin:0 1rem .5rem 0"></a>
+<a href="https://adzsys.github.io/latex-renderer-web/"><img src="https://adzsys.github.io/latex-renderer-web/icon-180.png" alt="" width="72" height="72" style="border-radius:16px;float:left;margin:0 1rem .5rem 0"></a>
 Type LaTeX and see it rendered as you type: inline and display math, aligned equations, matrices, equation numbers and whole documents with sections, lists and theorems. Click an equation to copy its LaTeX, MathML, SVG or image. Your text stays in the browser. Works offline once opened.
 
-[Open LaTeX Renderer](/latex-renderer-web/){: .btn .btn--primary}
+[Open LaTeX Renderer](https://adzsys.github.io/latex-renderer-web/){: .btn .btn--primary}
 
 <div style="clear:both"></div>
 
